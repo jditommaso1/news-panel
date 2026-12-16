@@ -7,78 +7,110 @@
 <style>
   :root {
     --bg: #f6f5f2; --panel: #ffffff; --ink: #1b1b1a; --muted: #6b6a66; --line: #e4e2dc;
-    --chip: #f0eee8; --accent: #b4441f; --link: #1b1b1a;
+    --chip: #f0eee8; --accent: #b4441f; --hl: #fff1c2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #141413; --panel: #1d1d1b; --ink: #ecebe6; --muted: #9b9a94; --line: #2e2e2b;
-      --chip: #2a2a27; --accent: #e07a52; --link: #ecebe6;
+      --chip: #2a2a27; --accent: #e07a52; --hl: #4a3f17;
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 7.5rem; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
-  header {
-    display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem;
-    padding: 1.4rem clamp(1rem, 3vw, 2.5rem) .6rem;
-  }
+  .wrap { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  header { padding-top: 1.4rem; }
   h1 { font-size: 1.5rem; margin: 0; letter-spacing: -.01em; }
-  .meta { color: var(--muted); font-size: .85rem; }
-  .meta button {
-    font: inherit; color: var(--muted); background: none; border: 0; padding: 0;
+  .sub { color: var(--muted); margin: .15rem 0 0; }
+  .meta { color: var(--muted); font-size: .82rem; margin-top: .3rem; }
+  .linkish {
+    font: inherit; color: inherit; background: none; border: 0; padding: 0;
     text-decoration: underline; cursor: pointer;
   }
+  .bar {
+    position: sticky; top: 0; z-index: 5; background: var(--bg);
+    padding-block: .7rem .6rem; border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; }
+  input[type=search] {
+    font: inherit; padding: .35rem .7rem; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); min-width: min(100%, 300px);
+  }
+  label { font-size: .85rem; color: var(--muted); display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+  nav.jump { display: flex; flex-wrap: wrap; gap: .25rem; }
+  nav.jump a {
+    font-size: .72rem; font-weight: 600; letter-spacing: .03em; text-decoration: none;
+    color: var(--muted); background: var(--chip); border-radius: 5px; padding: .1rem .35rem;
+  }
+  nav.jump a:hover { color: var(--ink); }
   main {
-    display: grid; gap: 1rem; padding: .6rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+    display: grid; gap: 1rem; padding-block: 1rem 2.5rem;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
   }
-  section.region {
+  section.country {
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 1rem 1.1rem .4rem;
+    padding: .9rem 1.1rem .3rem;
   }
-  section.region h2 {
-    font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
-    margin: 0 0 .5rem; color: var(--accent);
-  }
+  section.country:target { outline: 2px solid var(--accent); }
+  .chead { display: flex; align-items: baseline; gap: .5rem; margin-bottom: .2rem; }
+  .chead h2 { font-size: 1rem; margin: 0; }
+  .code { font-size: .7rem; font-weight: 700; color: var(--accent); letter-spacing: .05em; }
+  .gdp { margin-left: auto; font-size: .72rem; color: var(--muted); white-space: nowrap; }
   ol { list-style: none; margin: 0; padding: 0; }
-  li.story { display: grid; grid-template-columns: 1.6rem 1fr; gap: .1rem .4rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+  li.story { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0 .35rem; padding: .6rem 0; border-top: 1px solid var(--line); }
   li.story:first-child { border-top: 0; }
-  .rank { font-weight: 700; font-size: 1.15rem; color: var(--muted); line-height: 1.3; }
-  .title { font-weight: 600; color: var(--link); text-decoration: none; }
+  .rank { font-weight: 700; color: var(--muted); line-height: 1.35; }
+  .title { font-weight: 600; color: var(--ink); text-decoration: none; }
   .title:hover { text-decoration: underline; }
-  .summary {
-    color: var(--muted); font-size: .86rem; margin: .2rem 0 0;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  .orig { display: none; color: var(--muted); font-size: .8rem; margin-top: .1rem; }
+  body.show-orig .orig { display: block; }
+  .facts { font-size: .76rem; color: var(--muted); margin-top: .3rem; display: flex; flex-wrap: wrap; gap: .25rem .55rem; align-items: center; }
+  .badge {
+    background: var(--chip); border-radius: 999px; padding: .02rem .45rem; white-space: nowrap;
+    color: var(--ink); text-decoration: none; font-size: .72rem;
   }
-  .facts { font-size: .78rem; color: var(--muted); margin-top: .35rem; display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
-  .badge { background: var(--chip); border-radius: 999px; padding: .05rem .5rem; white-space: nowrap; }
-  details { grid-column: 2; font-size: .82rem; }
-  summary { cursor: pointer; color: var(--muted); margin-top: .25rem; width: max-content; }
-  details ul { margin: .35rem 0 0; padding-left: 1rem; }
-  details li { margin: .15rem 0; }
+  a.badge:hover { background: var(--hl); }
+  details { grid-column: 2; font-size: .8rem; }
+  summary { cursor: pointer; color: var(--muted); margin-top: .2rem; width: max-content; }
+  details p { margin: .35rem 0 0; color: var(--muted); }
+  details ul { margin: .35rem 0 .2rem; padding-left: 1rem; }
+  details li { margin: .2rem 0; }
   details a { color: var(--ink); }
   details .src { font-weight: 600; }
-  .empty { color: var(--muted); padding: 1rem 0; }
-  #feeds { display: none; padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem; font-size: .82rem; }
+  details .o { color: var(--muted); }
+  .empty { color: var(--muted); padding: .8rem 0 1rem; }
+  .hidden { display: none !important; }
+  mark { background: var(--hl); color: inherit; }
+  #feeds { display: none; padding-bottom: 2rem; font-size: .8rem; }
   #feeds.open { display: block; }
-  #feeds table { border-collapse: collapse; width: 100%; max-width: 900px; }
+  #feeds table { border-collapse: collapse; width: 100%; max-width: 1000px; }
   #feeds td { padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   .bad { color: var(--accent); }
 </style>
 </head>
 <body>
-<header>
+<header class="wrap">
   <h1>News Panel</h1>
-  <span class="meta" id="meta"></span>
+  <p class="sub">Top trending stories in the world's 40 largest economies</p>
+  <div class="meta" id="meta"></div>
 </header>
-<main id="panel"></main>
-<div id="feeds"></div>
+<div class="bar wrap">
+  <div class="controls">
+    <input type="search" id="q" placeholder="Filter countries or headlines…" aria-label="Filter countries or headlines">
+    <label><input type="checkbox" id="orig"> Show original-language headlines</label>
+  </div>
+  <nav class="jump" id="jump" aria-label="Jump to country"></nav>
+</div>
+<main class="wrap" id="panel"></main>
+<div class="wrap" id="feeds"></div>
 
 <script>
 const DATA = /*__DATA__*/null;
-const ORDER = ["us", "europe", "apac", "mideast", "africa", "latam"];
+const BY_CODE = Object.fromEntries(DATA.countries.map(c => [c.code, c]));
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
@@ -91,47 +123,84 @@ function ago(iso) {
   return `${Math.round(h / 24)}d ago`;
 }
 
+// English text if we have a translation, else the original.
+const en = (o, k = "title") => o[k + "_en"] || o[k];
+const translated = o => o.lang !== "en" && o.title_en;
+
 function storyHtml(s) {
-  const also = s.also.map(a => `<span class="badge">#${a.rank} ${esc(DATA.regions[a.region].label)}</span>`).join("");
-  const sources = s.sources.map(x =>
-    `<li><span class="src">${esc(x.name)}</span>: <a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("");
-  return `<li class="story">
+  const also = s.also.map(a =>
+    `<a class="badge" href="#c-${a.country}" title="#${a.rank} in ${esc(BY_CODE[a.country].name)}">${a.country} #${a.rank}</a>`).join("");
+  const sources = s.sources.map(x => {
+    const orig = translated(x) ? `<br><span class="o">${esc(x.title)}</span>` : "";
+    return `<li><span class="src">${esc(x.name)}</span>: <a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(en(x))}</a>${orig}</li>`;
+  }).join("");
+  const summary = s.summary ? `<p>${esc(en(s, "summary"))}</p>` : "";
+  return `<li class="story" data-text="${esc((en(s) + " " + s.title + " " + s.sources.map(x => en(x)).join(" ")).toLowerCase())}">
     <span class="rank">${s.rank}</span>
     <div>
-      <a class="title" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.title)}</a>
-      ${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}
+      <a class="title" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener"${translated(s) ? ` title="${esc(s.title)}"` : ""}>${esc(en(s))}</a>
+      ${translated(s) ? `<div class="orig">${esc(s.title)}</div>` : ""}
       <div class="facts">
-        <span>${s.region_outlets} outlet${s.region_outlets === 1 ? "" : "s"} here</span>
-        <span>${s.global_outlets} worldwide</span>
+        <span>${s.outlets} outlet${s.outlets === 1 ? "" : "s"}</span>
         ${s.first_seen ? `<span>first seen ${ago(s.first_seen)}</span>` : ""}
-        ${also ? `<span>also</span>${also}` : ""}
+        ${also ? `<span>also top 5 in</span>${also}` : ""}
       </div>
     </div>
-    <details><summary>Coverage</summary><ul>${sources}</ul></details>
+    <details><summary>Coverage</summary>${summary}<ul>${sources}</ul></details>
   </li>`;
 }
 
 function render() {
   const st = DATA.stats;
-  const when = new Date(DATA.generated);
   document.getElementById("meta").innerHTML =
-    `Updated ${esc(when.toLocaleString())} (${ago(DATA.generated)}) · ${st.articles} articles from ` +
-    `<button id="toggleFeeds">${st.feeds_ok}/${st.feeds_total} feeds</button> · ${st.stories} distinct stories`;
+    `Updated ${esc(new Date(DATA.generated).toLocaleString())} (${ago(DATA.generated)}) · ${st.articles} articles from ` +
+    `<button class="linkish" id="toggleFeeds">${st.feeds_ok}/${st.feeds_total} feeds</button> · ` +
+    `${st.translated} headlines machine-translated`;
 
-  document.getElementById("panel").innerHTML = ORDER.filter(k => DATA.regions[k]).map(k => {
-    const r = DATA.regions[k];
-    const body = r.stories.length ? `<ol>${r.stories.map(storyHtml).join("")}</ol>` : `<p class="empty">No stories.</p>`;
-    return `<section class="region"><h2>${esc(r.label)}</h2>${body}</section>`;
+  document.getElementById("jump").innerHTML = DATA.countries
+    .map(c => `<a href="#c-${c.code}" title="${esc(c.name)} (GDP #${c.gdp_rank})">${c.code}</a>`).join("");
+
+  document.getElementById("panel").innerHTML = DATA.countries.map(c => {
+    const body = c.stories.length ? `<ol>${c.stories.map(storyHtml).join("")}</ol>` : `<p class="empty">No stories right now.</p>`;
+    return `<section class="country" id="c-${c.code}" data-name="${esc(c.name.toLowerCase())}">
+      <div class="chead"><span class="code">${c.code}</span><h2>${esc(c.name)}</h2><span class="gdp">GDP #${c.gdp_rank}</span></div>
+      ${body}</section>`;
   }).join("");
 
-  const rows = [...DATA.feeds].sort((a, b) => (a.ok - b.ok) || a.region.localeCompare(b.region) || a.name.localeCompare(b.name))
-    .map(f => `<tr><td>${esc(DATA.regions[f.region]?.label || f.region)}</td><td>${esc(f.name)}</td>` +
-      `<td>${f.ok ? f.items + " items" : `<span class="bad">down</span>`}</td><td>${esc(f.error)}</td></tr>`).join("");
+  const rows = [...DATA.feeds].sort((a, b) => (!!a.items - !!b.items) || BY_CODE[a.country].gdp_rank - BY_CODE[b.country].gdp_rank || a.name.localeCompare(b.name))
+    .map(f => `<tr><td>${esc(BY_CODE[f.country]?.name || f.country)}</td><td>${esc(f.name)}</td>` +
+      `<td>${f.items ? f.items + " items" : `<span class="bad">down</span>`}</td><td>${esc(f.error)}</td></tr>`).join("");
   document.getElementById("feeds").innerHTML = `<table>${rows}</table>`;
-  document.getElementById("toggleFeeds").onclick = () => document.getElementById("feeds").classList.toggle("open");
+  document.getElementById("toggleFeeds").onclick = () => {
+    const el = document.getElementById("feeds");
+    el.classList.toggle("open");
+    if (el.classList.contains("open")) el.scrollIntoView();
+  };
+}
+
+function filter() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  for (const sec of document.querySelectorAll("section.country")) {
+    const nameHit = !q || sec.dataset.name.includes(q) || sec.id.slice(2).toLowerCase() === q;
+    let any = false;
+    for (const li of sec.querySelectorAll("li.story")) {
+      const hit = nameHit || li.dataset.text.includes(q);
+      li.classList.toggle("hidden", !hit);
+      any = any || hit;
+    }
+    sec.classList.toggle("hidden", !(nameHit || any));
+  }
 }
 
 render();
+const origBox = document.getElementById("orig");
+try { origBox.checked = localStorage.getItem("np-orig") === "1"; } catch (e) {}
+document.body.classList.toggle("show-orig", origBox.checked);
+origBox.onchange = () => {
+  document.body.classList.toggle("show-orig", origBox.checked);
+  try { localStorage.setItem("np-orig", origBox.checked ? "1" : "0"); } catch (e) {}
+};
+document.getElementById("q").oninput = filter;
 </script>
 </body>
 </html>

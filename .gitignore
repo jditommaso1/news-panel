@@ -1,6 +1,9 @@
 # Generated output
 site/
 
+# Translation cache
+cache/
+
 # Python
 __pycache__/
 *.pyc

@@ -1,0 +1,593 @@
+{
+  "_comment": "The 40 largest economies by nominal GDP (IMF, 2026 estimates), each with its major news outlets' RSS feeds. 'lang' is the country's main news language; a feed's own 'lang' overrides it. 'weight' scales how much a feed counts toward a story's score (default 1.0). Feeds sharing a 'group' count as one outlet. Google News gets a higher weight because each of its top stories already reflects coverage by several outlets.",
+  "countries": [
+    {
+      "code": "US",
+      "name": "United States",
+      "gdp_rank": 1,
+      "lang": "en",
+      "feeds": [
+        {"name": "New York Times", "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"},
+        {"name": "NPR", "url": "https://feeds.npr.org/1001/rss.xml"},
+        {"name": "CBS News", "url": "https://www.cbsnews.com/latest/rss/main"},
+        {"name": "ABC News", "url": "https://abcnews.go.com/abcnews/topstories"},
+        {"name": "NBC News", "url": "https://feeds.nbcnews.com/nbcnews/public/news"},
+        {"name": "Fox News", "url": "https://moxie.foxnews.com/google-publisher/latest.xml"},
+        {"name": "Wall Street Journal", "url": "https://feeds.content.dowjones.io/public/rss/RSSWorldNews"},
+        {"name": "Washington Post", "url": "https://feeds.washingtonpost.com/rss/national"},
+        {"name": "Politico", "url": "https://rss.politico.com/politics-news.xml"},
+        {"name": "The Hill", "url": "https://thehill.com/news/feed/"},
+        {"name": "Los Angeles Times", "url": "https://www.latimes.com/world-nation/rss2.0.xml"},
+        {"name": "CNN", "url": "http://rss.cnn.com/rss/cnn_topstories.rss"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "CN",
+      "name": "China",
+      "gdp_rank": 2,
+      "lang": "zh",
+      "feeds": [
+        {"name": "China News Service", "url": "https://www.chinanews.com.cn/rss/scroll-news.xml", "group": "China News Service"},
+        {"name": "Xinhua", "url": "http://www.news.cn/politics/news_politics.xml"},
+        {"name": "BBC Chinese", "url": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"},
+        {"name": "SCMP China", "url": "https://www.scmp.com/rss/4/feed", "lang": "en"},
+        {"name": "China News Service (domestic)", "url": "https://www.chinanews.com.cn/rss/china.xml", "group": "China News Service"},
+        {"name": "DW Chinese", "url": "https://rss.dw.com/rdf/rss-chi-all"},
+        {"name": "NYT Chinese", "url": "https://cn.nytimes.com/rss/"},
+        {"name": "RFI Chinese", "url": "https://www.rfi.fr/cn/rss"},
+        {"name": "CGTN", "url": "https://www.cgtn.com/subscribe/rss/section/china.xml", "lang": "en"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "DE",
+      "name": "Germany",
+      "gdp_rank": 3,
+      "lang": "de",
+      "feeds": [
+        {"name": "Tagesschau", "url": "https://www.tagesschau.de/xml/rss2/"},
+        {"name": "Der Spiegel", "url": "https://www.spiegel.de/schlagzeilen/index.rss"},
+        {"name": "Die Zeit", "url": "https://newsfeed.zeit.de/index"},
+        {"name": "FAZ", "url": "https://www.faz.net/rss/aktuell/"},
+        {"name": "Süddeutsche Zeitung", "url": "https://rss.sueddeutsche.de/rss/Topthemen"},
+        {"name": "Die Welt", "url": "https://www.welt.de/feeds/topnews.rss"},
+        {"name": "n-tv", "url": "https://www.n-tv.de/rss"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "gdp_rank": 4,
+      "lang": "ja",
+      "feeds": [
+        {"name": "Asahi Shimbun", "url": "https://www.asahi.com/rss/asahi/newsheadlines.rdf"},
+        {"name": "Mainichi", "url": "https://mainichi.jp/rss/etc/mainichi-flash.rss"},
+        {"name": "Yahoo! News Japan", "url": "https://news.yahoo.co.jp/rss/topics/top-picks.xml"},
+        {"name": "Jiji Press", "url": "https://www.jiji.com/rss/ranking.rdf"},
+        {"name": "NHK", "url": "https://www.nhk.or.jp/rss/news/cat0.xml"},
+        {"name": "Nikkei", "url": "https://assets.wor.jp/rss/rdf/nikkei/news.rdf"},
+        {"name": "Japan Times", "url": "https://www.japantimes.co.jp/feed/", "lang": "en"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "GB",
+      "name": "United Kingdom",
+      "gdp_rank": 5,
+      "lang": "en",
+      "feeds": [
+        {"name": "BBC News", "url": "https://feeds.bbci.co.uk/news/rss.xml"},
+        {"name": "The Guardian", "url": "https://www.theguardian.com/uk/rss"},
+        {"name": "Sky News", "url": "https://feeds.skynews.com/feeds/rss/home.xml"},
+        {"name": "The Telegraph", "url": "https://www.telegraph.co.uk/rss.xml"},
+        {"name": "Daily Mail", "url": "https://www.dailymail.co.uk/news/index.rss"},
+        {"name": "Daily Mirror", "url": "https://www.mirror.co.uk/news/?service=rss"},
+        {"name": "Evening Standard", "url": "https://www.standard.co.uk/rss"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-GB&gl=GB&ceid=GB:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "IN",
+      "name": "India",
+      "gdp_rank": 6,
+      "lang": "en",
+      "feeds": [
+        {"name": "Times of India", "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms"},
+        {"name": "The Hindu", "url": "https://www.thehindu.com/news/national/feeder/default.rss"},
+        {"name": "NDTV", "url": "https://feeds.feedburner.com/ndtvnews-top-stories"},
+        {"name": "Indian Express", "url": "https://indianexpress.com/feed/"},
+        {"name": "Hindustan Times", "url": "https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "FR",
+      "name": "France",
+      "gdp_rank": 7,
+      "lang": "fr",
+      "feeds": [
+        {"name": "Le Monde", "url": "https://www.lemonde.fr/rss/une.xml"},
+        {"name": "Le Figaro", "url": "https://www.lefigaro.fr/rss/figaro_actualites.xml"},
+        {"name": "franceinfo", "url": "https://www.francetvinfo.fr/titres.rss"},
+        {"name": "Libération", "url": "https://www.liberation.fr/arc/outboundfeeds/rss-all/?outputType=xml"},
+        {"name": "20 Minutes", "url": "https://www.20minutes.fr/feeds/rss-une.xml"},
+        {"name": "Le Parisien", "url": "https://feeds.leparisien.fr/leparisien/rss"},
+        {"name": "BFMTV", "url": "https://www.bfmtv.com/rss/news-24-7/"},
+        {"name": "Ouest-France", "url": "https://www.ouest-france.fr/rss-en-continu.xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "RU",
+      "name": "Russia",
+      "gdp_rank": 8,
+      "lang": "ru",
+      "feeds": [
+        {"name": "TASS", "url": "https://tass.ru/rss/v2.xml"},
+        {"name": "Interfax", "url": "https://www.interfax.ru/rss.asp"},
+        {"name": "Kommersant", "url": "https://www.kommersant.ru/RSS/main.xml"},
+        {"name": "RBC", "url": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss"},
+        {"name": "Lenta.ru", "url": "https://lenta.ru/rss"},
+        {"name": "Meduza", "url": "https://meduza.io/rss2/all"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=ru&gl=RU&ceid=RU:ru", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "IT",
+      "name": "Italy",
+      "gdp_rank": 9,
+      "lang": "it",
+      "feeds": [
+        {"name": "ANSA", "url": "https://www.ansa.it/sito/notizie/topnews/topnews_rss.xml"},
+        {"name": "la Repubblica", "url": "https://www.repubblica.it/rss/homepage/rss2.0.xml"},
+        {"name": "Il Sole 24 Ore", "url": "https://www.ilsole24ore.com/rss/italia.xml"},
+        {"name": "Sky TG24", "url": "https://tg24.sky.it/rss/tg24.xml"},
+        {"name": "Il Fatto Quotidiano", "url": "https://www.ilfattoquotidiano.it/feed/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=it&gl=IT&ceid=IT:it", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "gdp_rank": 10,
+      "lang": "pt",
+      "feeds": [
+        {"name": "g1", "url": "https://g1.globo.com/rss/g1/"},
+        {"name": "Folha de S.Paulo", "url": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml"},
+        {"name": "UOL", "url": "https://rss.uol.com.br/feed/noticias.xml"},
+        {"name": "CNN Brasil", "url": "https://www.cnnbrasil.com.br/feed/"},
+        {"name": "Agência Brasil", "url": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"},
+        {"name": "Poder360", "url": "https://www.poder360.com.br/feed/"},
+        {"name": "Estadão", "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/brasil/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "CA",
+      "name": "Canada",
+      "gdp_rank": 11,
+      "lang": "en",
+      "feeds": [
+        {"name": "CBC News", "url": "https://www.cbc.ca/webfeed/rss/rss-topstories"},
+        {"name": "Global News", "url": "https://globalnews.ca/feed/"},
+        {"name": "Globe and Mail", "url": "https://www.theglobeandmail.com/arc/outboundfeeds/rss/category/canada/"},
+        {"name": "Toronto Star", "url": "https://www.thestar.com/search/?f=rss&t=article&c=news/canada*&l=50&s=start_time&sd=desc"},
+        {"name": "Radio-Canada", "url": "https://ici.radio-canada.ca/rss/4159", "lang": "fr"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-CA&gl=CA&ceid=CA:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "gdp_rank": 12,
+      "lang": "ko",
+      "feeds": [
+        {"name": "Yonhap", "url": "https://www.yna.co.kr/rss/news.xml"},
+        {"name": "Chosun Ilbo", "url": "https://www.chosun.com/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "Dong-A Ilbo", "url": "https://rss.donga.com/total.xml"},
+        {"name": "Hankyoreh", "url": "https://www.hani.co.kr/rss/"},
+        {"name": "Kyunghyang", "url": "https://www.khan.co.kr/rss/rssdata/total_news.xml"},
+        {"name": "SBS News", "url": "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=01"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "MX",
+      "name": "Mexico",
+      "gdp_rank": 13,
+      "lang": "es",
+      "feeds": [
+        {"name": "La Jornada", "url": "https://www.jornada.com.mx/rss/edicion.xml"},
+        {"name": "El Financiero", "url": "https://www.elfinanciero.com.mx/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "Infobae México", "url": "https://www.infobae.com/arc/outboundfeeds/rss/category/mexico/"},
+        {"name": "Expansión", "url": "https://expansion.mx/rss"},
+        {"name": "El Universal", "url": "https://www.eluniversal.com.mx/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=es-419&gl=MX&ceid=MX:es-419", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "AU",
+      "name": "Australia",
+      "gdp_rank": 14,
+      "lang": "en",
+      "feeds": [
+        {"name": "ABC Australia", "url": "https://www.abc.net.au/news/feed/2942460/rss.xml"},
+        {"name": "Sydney Morning Herald", "url": "https://www.smh.com.au/rss/feed.xml"},
+        {"name": "The Age", "url": "https://www.theage.com.au/rss/feed.xml"},
+        {"name": "Guardian Australia", "url": "https://www.theguardian.com/australia-news/rss"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-AU&gl=AU&ceid=AU:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "ES",
+      "name": "Spain",
+      "gdp_rank": 15,
+      "lang": "es",
+      "feeds": [
+        {"name": "El País", "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"},
+        {"name": "El Mundo", "url": "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"},
+        {"name": "ABC", "url": "https://www.abc.es/rss/2.0/portada/"},
+        {"name": "La Vanguardia", "url": "https://www.lavanguardia.com/rss/home.xml"},
+        {"name": "20minutos", "url": "https://www.20minutos.es/rss/"},
+        {"name": "elDiario.es", "url": "https://www.eldiario.es/rss/"},
+        {"name": "El Confidencial", "url": "https://rss.elconfidencial.com/espana/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=es&gl=ES&ceid=ES:es", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "TR",
+      "name": "Turkey",
+      "gdp_rank": 16,
+      "lang": "tr",
+      "feeds": [
+        {"name": "Sabah", "url": "https://www.sabah.com.tr/rss/anasayfa.xml"},
+        {"name": "Sözcü", "url": "https://www.sozcu.com.tr/feeds-rss-category-sozcu"},
+        {"name": "NTV", "url": "https://www.ntv.com.tr/gundem.rss"},
+        {"name": "BBC Türkçe", "url": "https://feeds.bbci.co.uk/turkce/rss.xml"},
+        {"name": "Anadolu Ajansı", "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=tr&gl=TR&ceid=TR:tr", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "ID",
+      "name": "Indonesia",
+      "gdp_rank": 17,
+      "lang": "id",
+      "feeds": [
+        {"name": "CNN Indonesia", "url": "https://www.cnnindonesia.com/nasional/rss"},
+        {"name": "Republika", "url": "https://www.republika.co.id/rss"},
+        {"name": "Okezone", "url": "https://sindikasi.okezone.com/index.php/rss/0/RSS2.0"},
+        {"name": "CNBC Indonesia", "url": "https://www.cnbcindonesia.com/news/rss"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=id&gl=ID&ceid=ID:id", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "NL",
+      "name": "Netherlands",
+      "gdp_rank": 18,
+      "lang": "nl",
+      "feeds": [
+        {"name": "NOS", "url": "https://feeds.nos.nl/nosnieuwsalgemeen"},
+        {"name": "NU.nl", "url": "https://www.nu.nl/rss/Algemeen"},
+        {"name": "De Telegraaf", "url": "https://www.telegraaf.nl/rss"},
+        {"name": "de Volkskrant", "url": "https://www.volkskrant.nl/voorpagina/rss.xml"},
+        {"name": "NRC", "url": "https://www.nrc.nl/rss/"},
+        {"name": "AD", "url": "https://www.ad.nl/home/rss.xml"},
+        {"name": "RTL Nieuws", "url": "https://www.rtl.nl/rss.xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=nl&gl=NL&ceid=NL:nl", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "SA",
+      "name": "Saudi Arabia",
+      "gdp_rank": 19,
+      "lang": "ar",
+      "feeds": [
+        {"name": "Sabq", "url": "https://sabq.org/rss"},
+        {"name": "Asharq Al-Awsat", "url": "https://aawsat.com/feed"},
+        {"name": "Saudi Gazette", "url": "https://saudigazette.com.sa/rssFeed/74", "lang": "en"},
+        {"name": "BBC Arabic", "url": "https://feeds.bbci.co.uk/arabic/rss.xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=ar&gl=SA&ceid=SA:ar", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "CH",
+      "name": "Switzerland",
+      "gdp_rank": 20,
+      "lang": "de",
+      "feeds": [
+        {"name": "SRF", "url": "https://www.srf.ch/news/bnf/rss/1646"},
+        {"name": "NZZ", "url": "https://www.nzz.ch/recent.rss"},
+        {"name": "20 Minuten", "url": "https://partner-feeds.20min.ch/rss/20minuten"},
+        {"name": "Blick", "url": "https://www.blick.ch/rss.xml"},
+        {"name": "Tages-Anzeiger", "url": "https://www.tagesanzeiger.ch/rss.html"},
+        {"name": "RTS", "url": "https://www.rts.ch/info/?format=rss/news", "lang": "fr"},
+        {"name": "Le Temps", "url": "https://www.letemps.ch/articles.rss", "lang": "fr"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=de&gl=CH&ceid=CH:de", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "gdp_rank": 21,
+      "lang": "pl",
+      "feeds": [
+        {"name": "TVN24", "url": "https://tvn24.pl/najnowsze.xml"},
+        {"name": "Onet", "url": "https://wiadomosci.onet.pl/.feed"},
+        {"name": "Wirtualna Polska", "url": "https://wiadomosci.wp.pl/rss.xml"},
+        {"name": "Polsat News", "url": "https://www.polsatnews.pl/rss/wszystkie.xml"},
+        {"name": "Interia", "url": "https://fakty.interia.pl/feed"},
+        {"name": "RMF24", "url": "https://www.rmf24.pl/feed"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=pl&gl=PL&ceid=PL:pl", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "gdp_rank": 22,
+      "lang": "zh",
+      "feeds": [
+        {"name": "Central News Agency", "url": "https://feeds.feedburner.com/rsscna/politics"},
+        {"name": "Liberty Times", "url": "https://news.ltn.com.tw/rss/all.xml", "group": "Liberty Times"},
+        {"name": "ETtoday", "url": "https://feeds.feedburner.com/ettoday/news"},
+        {"name": "Taipei Times", "url": "https://www.taipeitimes.com/xml/index.rss", "lang": "en", "group": "Liberty Times"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=zh-TW&gl=TW&ceid=TW:zh-Hant", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "BE",
+      "name": "Belgium",
+      "gdp_rank": 23,
+      "lang": "nl",
+      "feeds": [
+        {"name": "VRT NWS", "url": "https://www.vrt.be/vrtnws/nl.rss.articles.xml"},
+        {"name": "HLN", "url": "https://www.hln.be/home/rss.xml"},
+        {"name": "RTBF", "url": "https://rss.rtbf.be/article/rss/highlight_rtbf_info.xml", "lang": "fr"},
+        {"name": "La Libre", "url": "https://www.lalibre.be/arc/outboundfeeds/rss/?outputType=xml", "lang": "fr"},
+        {"name": "De Morgen", "url": "https://www.demorgen.be/nieuws/rss.xml"},
+        {"name": "Google News (nl)", "url": "https://news.google.com/rss?hl=nl&gl=BE&ceid=BE:nl", "weight": 1.5, "group": "Google News"},
+        {"name": "Google News (fr)", "url": "https://news.google.com/rss?hl=fr&gl=BE&ceid=BE:fr", "weight": 1.5, "group": "Google News", "lang": "fr"}
+      ]
+    },
+    {
+      "code": "AR",
+      "name": "Argentina",
+      "gdp_rank": 24,
+      "lang": "es",
+      "feeds": [
+        {"name": "Clarín", "url": "https://www.clarin.com/rss/lo-ultimo/"},
+        {"name": "La Nación", "url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "Infobae", "url": "https://www.infobae.com/arc/outboundfeeds/rss/"},
+        {"name": "Perfil", "url": "https://www.perfil.com/feed"},
+        {"name": "Ámbito", "url": "https://www.ambito.com/rss/pages/home.xml"},
+        {"name": "TN", "url": "https://tn.com.ar/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=es-419&gl=AR&ceid=AR:es-419", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "IL",
+      "name": "Israel",
+      "gdp_rank": 25,
+      "lang": "he",
+      "feeds": [
+        {"name": "Ynet", "url": "https://www.ynet.co.il/Integration/StoryRss2.xml"},
+        {"name": "Walla", "url": "https://rss.walla.co.il/feed/1"},
+        {"name": "Haaretz", "url": "https://www.haaretz.co.il/srv/htz---all-articles"},
+        {"name": "Maariv", "url": "https://www.maariv.co.il/Rss/RssChadashot"},
+        {"name": "Israel Hayom", "url": "https://www.israelhayom.co.il/rss.xml"},
+        {"name": "Globes", "url": "https://www.globes.co.il/webservice/rss/rssfeeder.asmx/FeederNode?iID=2"},
+        {"name": "Times of Israel", "url": "https://www.timesofisrael.com/feed/", "lang": "en"},
+        {"name": "Jerusalem Post", "url": "https://www.jpost.com/rss/rssfeedsfrontpage.aspx", "lang": "en"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=he&gl=IL&ceid=IL:he", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "SE",
+      "name": "Sweden",
+      "gdp_rank": 26,
+      "lang": "sv",
+      "feeds": [
+        {"name": "SVT Nyheter", "url": "https://www.svt.se/nyheter/rss.xml"},
+        {"name": "Dagens Nyheter", "url": "https://www.dn.se/rss/"},
+        {"name": "Aftonbladet", "url": "https://rss.aftonbladet.se/rss2/small/pages/sections/senastenytt/"},
+        {"name": "Expressen", "url": "https://feeds.expressen.se/nyheter/"},
+        {"name": "Svenska Dagbladet", "url": "https://www.svd.se/feed/articles.rss"},
+        {"name": "Sveriges Radio", "url": "https://api.sr.se/api/rss/program/83"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=sv&gl=SE&ceid=SE:sv", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "IE",
+      "name": "Ireland",
+      "gdp_rank": 27,
+      "lang": "en",
+      "feeds": [
+        {"name": "RTÉ", "url": "https://www.rte.ie/feeds/rss/?index=/news/"},
+        {"name": "Irish Times", "url": "https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?from=0&size=50"},
+        {"name": "TheJournal.ie", "url": "https://www.thejournal.ie/feed/"},
+        {"name": "Irish Examiner", "url": "https://www.irishexaminer.com/feed/35-top_news.xml"},
+        {"name": "Irish Independent", "url": "https://www.independent.ie/irish-news/rss/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-IE&gl=IE&ceid=IE:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "gdp_rank": 28,
+      "lang": "en",
+      "feeds": [
+        {"name": "Straits Times", "url": "https://www.straitstimes.com/news/singapore/rss.xml"},
+        {"name": "CNA", "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416"},
+        {"name": "Business Times", "url": "https://www.businesstimes.com.sg/rss/top-stories"},
+        {"name": "The Independent SG", "url": "https://theindependent.sg/feed/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-SG&gl=SG&ceid=SG:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "AE",
+      "name": "United Arab Emirates",
+      "gdp_rank": 29,
+      "lang": "en",
+      "feeds": [
+        {"name": "The National", "url": "https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "Gulf News", "url": "https://gulfnews.com/feed"},
+        {"name": "Khaleej Times", "url": "https://www.khaleejtimes.com/stories.rss"},
+        {"name": "Arabian Business", "url": "https://www.arabianbusiness.com/feed"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=ar&gl=AE&ceid=AE:ar", "weight": 1.5, "group": "Google News", "lang": "ar"}
+      ]
+    },
+    {
+      "code": "NO",
+      "name": "Norway",
+      "gdp_rank": 30,
+      "lang": "no",
+      "feeds": [
+        {"name": "VG", "url": "https://www.vg.no/rss/feed/"},
+        {"name": "Aftenposten", "url": "https://www.aftenposten.no/rss"},
+        {"name": "TV 2", "url": "https://www.tv2.no/rss/nyheter"},
+        {"name": "E24", "url": "https://e24.no/rss2/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=no&gl=NO&ceid=NO:no", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "AT",
+      "name": "Austria",
+      "gdp_rank": 31,
+      "lang": "de",
+      "feeds": [
+        {"name": "ORF", "url": "https://rss.orf.at/news.xml"},
+        {"name": "Der Standard", "url": "https://www.derstandard.at/rss"},
+        {"name": "Die Presse", "url": "https://www.diepresse.com/rss/"},
+        {"name": "Kronen Zeitung", "url": "https://www.krone.at/nachrichten/rss.html"},
+        {"name": "Kleine Zeitung", "url": "https://www.kleinezeitung.at/rss/politik"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=de&gl=AT&ceid=AT:de", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "TH",
+      "name": "Thailand",
+      "gdp_rank": 32,
+      "lang": "th",
+      "feeds": [
+        {"name": "Thairath", "url": "https://www.thairath.co.th/rss/news"},
+        {"name": "Matichon", "url": "https://www.matichon.co.th/feed"},
+        {"name": "Khaosod", "url": "https://www.khaosod.co.th/feed"},
+        {"name": "Bangkok Post", "url": "https://www.bangkokpost.com/rss/data/topstories.xml", "lang": "en"},
+        {"name": "Thai Post", "url": "https://www.thaipost.net/feed/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=th&gl=TH&ceid=TH:th", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "CO",
+      "name": "Colombia",
+      "gdp_rank": 33,
+      "lang": "es",
+      "feeds": [
+        {"name": "El Tiempo", "url": "https://www.eltiempo.com/rss/colombia.xml"},
+        {"name": "Semana", "url": "https://www.semana.com/arc/outboundfeeds/rss/?outputType=xml"},
+        {"name": "El Colombiano", "url": "https://www.elcolombiano.com/rss/colombia.xml"},
+        {"name": "Infobae Colombia", "url": "https://www.infobae.com/arc/outboundfeeds/rss/category/colombia/"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=es-419&gl=CO&ceid=CO:es-419", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "MY",
+      "name": "Malaysia",
+      "gdp_rank": 34,
+      "lang": "en",
+      "feeds": [
+        {"name": "Malay Mail", "url": "https://www.malaymail.com/feed/rss/malaysia"},
+        {"name": "Free Malaysia Today", "url": "https://www.freemalaysiatoday.com/feed/"},
+        {"name": "New Straits Times", "url": "https://www.nst.com.my/feed"},
+        {"name": "Berita Harian", "url": "https://www.bharian.com.my/feed", "lang": "ms"},
+        {"name": "Bernama", "url": "https://www.bernama.com/en/rssfeed.php"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-MY&gl=MY&ceid=MY:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "gdp_rank": 35,
+      "lang": "vi",
+      "feeds": [
+        {"name": "VnExpress", "url": "https://vnexpress.net/rss/tin-moi-nhat.rss"},
+        {"name": "Tuổi Trẻ", "url": "https://tuoitre.vn/rss/tin-moi-nhat.rss"},
+        {"name": "Thanh Niên", "url": "https://thanhnien.vn/rss/home.rss"},
+        {"name": "Dân Trí", "url": "https://dantri.com.vn/rss/home.rss"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=vi&gl=VN&ceid=VN:vi", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "BD",
+      "name": "Bangladesh",
+      "gdp_rank": 36,
+      "lang": "bn",
+      "feeds": [
+        {"name": "Prothom Alo", "url": "https://www.prothomalo.com/feed/"},
+        {"name": "Jagonews24", "url": "https://www.jagonews24.com/rss/rss.xml"},
+        {"name": "Bangla Tribune", "url": "https://www.banglatribune.com/feed/"},
+        {"name": "BBC Bangla", "url": "https://feeds.bbci.co.uk/bengali/rss.xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=bn&gl=BD&ceid=BD:bn", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "PH",
+      "name": "Philippines",
+      "gdp_rank": 37,
+      "lang": "en",
+      "feeds": [
+        {"name": "Rappler", "url": "https://www.rappler.com/feed/"},
+        {"name": "GMA News", "url": "https://data.gmanetwork.com/gno/rss/news/feed.xml"},
+        {"name": "Philstar", "url": "https://www.philstar.com/rss/headlines"},
+        {"name": "Manila Bulletin", "url": "https://mb.com.ph/rss/news"},
+        {"name": "Inquirer", "url": "https://www.inquirer.net/fullfeed"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-PH&gl=PH&ceid=PH:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "DK",
+      "name": "Denmark",
+      "gdp_rank": 38,
+      "lang": "da",
+      "feeds": [
+        {"name": "DR", "url": "https://www.dr.dk/nyheder/service/feeds/senestenyt"},
+        {"name": "Politiken", "url": "https://politiken.dk/rss/senestenyt.rss"},
+        {"name": "Berlingske", "url": "https://www.berlingske.dk/content/rss"},
+        {"name": "B.T.", "url": "https://www.bt.dk/bt/seneste/rss"},
+        {"name": "Ekstra Bladet", "url": "https://ekstrabladet.dk/rssfeed/all/"},
+        {"name": "Børsen", "url": "https://borsen.dk/rss"}
+      ]
+    },
+    {
+      "code": "ZA",
+      "name": "South Africa",
+      "gdp_rank": 39,
+      "lang": "en",
+      "feeds": [
+        {"name": "Daily Maverick", "url": "https://www.dailymaverick.co.za/dmrss/"},
+        {"name": "Mail & Guardian", "url": "https://mg.co.za/rss/"},
+        {"name": "IOL", "url": "https://iol.co.za/rss/iol/news/"},
+        {"name": "The Citizen", "url": "https://www.citizen.co.za/feed/"},
+        {"name": "eNCA", "url": "https://www.enca.com/rss.xml"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=en-ZA&gl=ZA&ceid=ZA:en", "weight": 1.5, "group": "Google News"}
+      ]
+    },
+    {
+      "code": "RO",
+      "name": "Romania",
+      "gdp_rank": 40,
+      "lang": "ro",
+      "feeds": [
+        {"name": "Digi24", "url": "https://www.digi24.ro/rss"},
+        {"name": "HotNews", "url": "https://www.hotnews.ro/rss"},
+        {"name": "Adevărul", "url": "https://adevarul.ro/rss"},
+        {"name": "G4Media", "url": "https://www.g4media.ro/feed"},
+        {"name": "Mediafax", "url": "https://www.mediafax.ro/rss"},
+        {"name": "Libertatea", "url": "https://www.libertatea.ro/feed"},
+        {"name": "Google News", "url": "https://news.google.com/rss?hl=ro&gl=RO&ceid=RO:ro", "weight": 1.5, "group": "Google News"}
+      ]
+    }
+  ]
+}
