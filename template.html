@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Panel</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --panel: #ffffff; --ink: #1b1b1a; --muted: #6b6a66; --line: #e4e2dc;
+    --chip: #f0eee8; --accent: #b4441f; --link: #1b1b1a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --panel: #1d1d1b; --ink: #ecebe6; --muted: #9b9a94; --line: #2e2e2b;
+      --chip: #2a2a27; --accent: #e07a52; --link: #ecebe6;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem;
+    padding: 1.4rem clamp(1rem, 3vw, 2.5rem) .6rem;
+  }
+  h1 { font-size: 1.5rem; margin: 0; letter-spacing: -.01em; }
+  .meta { color: var(--muted); font-size: .85rem; }
+  .meta button {
+    font: inherit; color: var(--muted); background: none; border: 0; padding: 0;
+    text-decoration: underline; cursor: pointer;
+  }
+  main {
+    display: grid; gap: 1rem; padding: .6rem clamp(1rem, 3vw, 2.5rem) 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  }
+  section.region {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 1rem 1.1rem .4rem;
+  }
+  section.region h2 {
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .08em;
+    margin: 0 0 .5rem; color: var(--accent);
+  }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li.story { display: grid; grid-template-columns: 1.6rem 1fr; gap: .1rem .4rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+  li.story:first-child { border-top: 0; }
+  .rank { font-weight: 700; font-size: 1.15rem; color: var(--muted); line-height: 1.3; }
+  .title { font-weight: 600; color: var(--link); text-decoration: none; }
+  .title:hover { text-decoration: underline; }
+  .summary {
+    color: var(--muted); font-size: .86rem; margin: .2rem 0 0;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .facts { font-size: .78rem; color: var(--muted); margin-top: .35rem; display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
+  .badge { background: var(--chip); border-radius: 999px; padding: .05rem .5rem; white-space: nowrap; }
+  details { grid-column: 2; font-size: .82rem; }
+  summary { cursor: pointer; color: var(--muted); margin-top: .25rem; width: max-content; }
+  details ul { margin: .35rem 0 0; padding-left: 1rem; }
+  details li { margin: .15rem 0; }
+  details a { color: var(--ink); }
+  details .src { font-weight: 600; }
+  .empty { color: var(--muted); padding: 1rem 0; }
+  #feeds { display: none; padding: 0 clamp(1rem, 3vw, 2.5rem) 2rem; font-size: .82rem; }
+  #feeds.open { display: block; }
+  #feeds table { border-collapse: collapse; width: 100%; max-width: 900px; }
+  #feeds td { padding: .2rem .6rem .2rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .bad { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>News Panel</h1>
+  <span class="meta" id="meta"></span>
+</header>
+<main id="panel"></main>
+<div id="feeds"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const ORDER = ["us", "europe", "apac", "mideast", "africa", "latam"];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+
+function ago(iso) {
+  if (!iso) return "";
+  const h = (Date.now() - new Date(iso)) / 36e5;
+  if (h < 1) return `${Math.max(1, Math.round(h * 60))}m ago`;
+  if (h < 48) return `${Math.round(h)}h ago`;
+  return `${Math.round(h / 24)}d ago`;
+}
+
+function storyHtml(s) {
+  const also = s.also.map(a => `<span class="badge">#${a.rank} ${esc(DATA.regions[a.region].label)}</span>`).join("");
+  const sources = s.sources.map(x =>
+    `<li><span class="src">${esc(x.name)}</span>: <a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join("");
+  return `<li class="story">
+    <span class="rank">${s.rank}</span>
+    <div>
+      <a class="title" href="${esc(safeUrl(s.link))}" target="_blank" rel="noopener">${esc(s.title)}</a>
+      ${s.summary ? `<p class="summary">${esc(s.summary)}</p>` : ""}
+      <div class="facts">
+        <span>${s.region_outlets} outlet${s.region_outlets === 1 ? "" : "s"} here</span>
+        <span>${s.global_outlets} worldwide</span>
+        ${s.first_seen ? `<span>first seen ${ago(s.first_seen)}</span>` : ""}
+        ${also ? `<span>also</span>${also}` : ""}
+      </div>
+    </div>
+    <details><summary>Coverage</summary><ul>${sources}</ul></details>
+  </li>`;
+}
+
+function render() {
+  const st = DATA.stats;
+  const when = new Date(DATA.generated);
+  document.getElementById("meta").innerHTML =
+    `Updated ${esc(when.toLocaleString())} (${ago(DATA.generated)}) · ${st.articles} articles from ` +
+    `<button id="toggleFeeds">${st.feeds_ok}/${st.feeds_total} feeds</button> · ${st.stories} distinct stories`;
+
+  document.getElementById("panel").innerHTML = ORDER.filter(k => DATA.regions[k]).map(k => {
+    const r = DATA.regions[k];
+    const body = r.stories.length ? `<ol>${r.stories.map(storyHtml).join("")}</ol>` : `<p class="empty">No stories.</p>`;
+    return `<section class="region"><h2>${esc(r.label)}</h2>${body}</section>`;
+  }).join("");
+
+  const rows = [...DATA.feeds].sort((a, b) => (a.ok - b.ok) || a.region.localeCompare(b.region) || a.name.localeCompare(b.name))
+    .map(f => `<tr><td>${esc(DATA.regions[f.region]?.label || f.region)}</td><td>${esc(f.name)}</td>` +
+      `<td>${f.ok ? f.items + " items" : `<span class="bad">down</span>`}</td><td>${esc(f.error)}</td></tr>`).join("");
+  document.getElementById("feeds").innerHTML = `<table>${rows}</table>`;
+  document.getElementById("toggleFeeds").onclick = () => document.getElementById("feeds").classList.toggle("open");
+}
+
+render();
+</script>
+</body>
+</html>

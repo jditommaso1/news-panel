@@ -1,0 +1,7 @@
+# Generated output
+site/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
