@@ -32,6 +32,22 @@ In the panel: filter by country or headline text, jump to a country with the cod
 "Show original-language headlines" to see the untranslated text, and open "Coverage" to see
 every outlet's version of a story.
 
+## Automatic daily update
+
+A GitHub Actions workflow (`.github/workflows/update.yml`) rebuilds the panel every morning and
+publishes it to GitHub Pages at <https://jditommaso1.github.io/news-panel/>. It starts at
+8:45 AM Eastern so the new panel is up by about 9 AM, year-round (it switches between its EDT and
+EST triggers automatically). The translation cache is kept between runs.
+
+To refresh it right away: on GitHub, open **Actions → Update news panel → Run workflow**, or
+
+```powershell
+gh workflow run update.yml
+```
+
+GitHub pauses scheduled workflows in a repository with no activity for 60 days; re-enable it on
+the Actions tab if that happens.
+
 ## How "trending" is measured
 
 There is no public, free source of article-level readership numbers across outlets, so the
@@ -85,6 +101,5 @@ publisher). Google News editions get weight 1.5.
 
 ## Ideas
 
-- Schedule it (Windows Task Scheduler, or a GitHub Action that publishes to GitHub Pages).
 - A "global" strip of stories trending in the most countries.
 - Track rank history to show stories rising or falling.

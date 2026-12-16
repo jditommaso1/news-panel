@@ -1,0 +1,79 @@
+name: Update news panel
+
+# Rebuild the panel once a day and publish it to GitHub Pages.
+#
+# GitHub's cron runs in UTC and knows nothing about daylight saving time, so there are two
+# triggers, one for each Eastern offset, and the gate job lets through only the one that
+# matches today's offset. Both fire 15 minutes early so a fresh panel is up by about 9 AM
+# Eastern (scheduled runs often start a few minutes late, and a build takes 1-2 minutes).
+on:
+  schedule:
+    - cron: "45 12 * * *"   # 8:45 AM EDT (UTC-4), March-November
+    - cron: "45 13 * * *"   # 8:45 AM EST (UTC-5), November-March
+  workflow_dispatch:         # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          zone=$(TZ=America/New_York date +%Z)
+          go=false
+          if [ "$EVENT" != "schedule" ]; then go=true
+          elif [ "$zone" = "EDT" ] && [ "$SCHEDULE" = "45 12 * * *" ]; then go=true
+          elif [ "$zone" = "EST" ] && [ "$SCHEDULE" = "45 13 * * *" ]; then go=true
+          fi
+          echo "Eastern zone today: $zone, trigger: ${SCHEDULE:-manual}, run: $go"
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      # Keep translations between runs so each day only new headlines get translated.
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: translations-${{ github.run_id }}
+          restore-keys: translations-
+
+      - name: Build the panel
+        run: python newspanel.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
